@@ -9,6 +9,7 @@ import django
 
 from django.contrib.auth.models import User
 from django.db import models
+from django.template.response import TemplateResponse
 from django.test import TestCase
 from django.test.client import Client
 
@@ -113,6 +114,16 @@ class SortableTestCase(TestCase):
 
     def get_category_indexes(self, *categories):
         return {'indexes': ','.join([str(c.id) for c in categories])}
+
+    def test_adminsortable_sort_view_uses_template_response(self):
+        self.assertTrue(self.client.login(
+            username=self.user.username,
+            password=self.user_raw_password))
+
+        response = self.client.get('/admin/samples/category/sort/')
+
+        self.assertEqual(response.status_code, httplib.OK)
+        self.assertIsInstance(response, TemplateResponse)
 
     def test_adminsortable_changelist_templates(self):
         logged_in = self.client.login(username=self.user.username,
