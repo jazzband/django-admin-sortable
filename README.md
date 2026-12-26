@@ -306,7 +306,7 @@ If you wish to override this behavior, pass in: `filter_on_sortable_fk=False`:
     your_instance.get_next(filter_on_sortable_fk=False)
 ```
 
-You may also pass in additional ORM "filer_args" as a list, or "filter_kwargs" as a dictionary, should you need to:
+You may also pass in additional ORM "filter_args" as a list, or "filter_kwargs" as a dictionary, should you need to:
 
 ```python
     your_instance.get_next(
