@@ -11,8 +11,8 @@ from django.contrib.contenttypes.models import ContentType
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.http import JsonResponse
-from django.shortcuts import render
 from django.template.defaultfilters import capfirst
+from django.template.response import TemplateResponse
 from django.urls import re_path
 from django.utils.decorators import method_decorator
 from django.utils.translation import gettext as _
@@ -241,7 +241,7 @@ class SortableAdmin(SortableAdminBase, ModelAdmin):
             'csrf_header_name': getattr(settings, 'CSRF_HEADER_NAME', 'X-CSRFToken'),
             'after_sorting_js_callback_name': self.after_sorting_js_callback_name
         })
-        return render(request, self.sortable_change_list_template, context)
+        return TemplateResponse(request, self.sortable_change_list_template, context)
 
     def add_view(self, request, form_url='', extra_context=None):
         if extra_context is None:
